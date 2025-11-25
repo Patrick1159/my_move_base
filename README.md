@@ -28,6 +28,12 @@ my_move_base/
 └── scripts/
     └── pointcloud_publisher.py # Python script to simulate an obstacle point cloud
 ```
+## 0. Clone
+```bash
+mkdir -p catkin_ws/src/
+cd catkin_ws/src/
+git clone https://github.com/Patrick1159/my_move_base.git
+```
 
 ## 1. How to Change the Static Map
 
