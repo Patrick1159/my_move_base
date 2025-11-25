@@ -1,0 +1,23 @@
+# This file contains parameters for the global costmap, which is used for global path planning.
+
+global_costmap:
+  # The global frame for the costmap. Usually 'map'.
+  global_frame: map
+  # The base frame of the robot.
+  robot_base_frame: base_link
+  # The frequency at which the costmap is updated.
+  update_frequency: 2.0
+  # Whether to use a static map layer. For global planning, this is typically true.
+  static_map: true
+
+  # A list of plugins (layers) to be used in the costmap.
+  # The order is important as they are layered on top of each other.
+  plugins:
+    # The static_layer is responsible for including the static map provided by the map_server.
+    - {name: static_layer,   type: "costmap_2d::StaticLayer"}
+    # The obstacle_layer is responsible for adding dynamic obstacle information from sensors.
+    # Its parameters are defined in costmap_common_params.yaml.
+    - {name: obstacle_layer, type: "costmap_2d::ObstacleLayer"}
+    # The inflation_layer is responsible for inflating obstacles to create a buffer zone around them.
+    # This prevents the robot from getting too close to obstacles.
+    - {name: inflation_layer,type: "costmap_2d::InflationLayer"}

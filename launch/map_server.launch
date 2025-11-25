@@ -1,0 +1,21 @@
+<launch>
+  <!--
+    This launch file starts the map_server, which is responsible for serving the static map.
+    The map is used by the navigation stack for global planning.
+  -->
+
+  <!--
+    Argument to specify the map file.
+    The default value points to the my_map.yaml file in the maps directory.
+    You can change the map by providing a different file path.
+    Example usage to load a different map:
+    roslaunch my_move_base map_server.launch map_file:=/path/to/your/other_map.yaml
+  -->
+  <arg name="map_file" default="$(find my_move_base)/maps/blank_space.yaml"/>
+
+  <!--
+    The map_server node.
+    It takes the map file as an argument and publishes the map on the /map topic.
+  -->
+  <node name="map_server" pkg="map_server" type="map_server" args="$(arg map_file)" />
+</launch>

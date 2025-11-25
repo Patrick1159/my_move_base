@@ -1,0 +1,7 @@
+# This is a placeholder for your map image file.
+# Please replace this file with your own .pgm map file.
+# For demonstration purposes, you can create a simple one using GIMP or any other image editor.
+# The map should be a grayscale image where:
+# - Black pixels are obstacles
+# - White pixels are free space
+# - Gray pixels are unknown space

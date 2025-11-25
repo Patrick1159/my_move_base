@@ -1,0 +1,31 @@
+# This file contains common parameters for both the global and local costmaps.
+# These parameters are shared unless overridden in the specific costmap configuration.
+
+# Defines the shape of the robot. This is used for collision checking.
+# The footprint is specified as a list of [x, y] coordinates, which define the polygon around the robot's base.
+# This example defines a simple square footprint.
+footprint: [[-0.2, -0.2], [-0.2, 0.2], [0.2, 0.2], [0.2, -0.2]]
+
+# The obstacle_layer is responsible for adding obstacle information from sensor data to the costmap.
+obstacle_layer:
+  enabled: true
+  # The maximum range at which to insert obstacles into the costmap.
+  obstacle_range: 2.5
+  # The maximum range at which to clear obstacles from the costmap.
+  raytrace_range: 3.0
+  # A list of observation sources. Here, we define one source called 'pointcloud_source'.
+  observation_sources: pointcloud_source
+
+  # Configuration for the 'pointcloud_source'.
+  pointcloud_source:
+    # The frame of the sensor.
+    sensor_frame: world
+    # The data type of the topic. For point clouds, this is PointCloud2.
+    data_type: PointCloud2
+    # The topic on which the point cloud data is published.
+    # This should match the topic of your obstacle detection module.
+    topic: /RED/pointcloud_process/pointcloud
+    # Whether to add (mark) obstacles in the costmap based on this sensor data.
+    marking: true
+    # Whether to remove (clear) obstacles in the costmap based on this sensor data.
+    clearing: true

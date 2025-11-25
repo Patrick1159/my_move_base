@@ -1,0 +1,39 @@
+<launch>
+  <!--
+    This is the main launch file for the move_base navigation stack.
+    It brings up the move_base node and loads all the necessary configurations.
+  -->
+
+  <!-- Include the map_server launch file to serve the static map -->
+  <include file="$(find my_move_base)/launch/map_server.launch"/>
+
+  <!--
+    The move_base node.
+    This is the core of the navigation stack. It takes in information from sensors and a goal pose,
+    and outputs velocity commands to move the robot.
+  -->
+  <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="screen">
+    <!--
+      Load the common costmap parameters.
+      These are shared between the global and local costmaps.
+    -->
+    <rosparam file="$(find my_move_base)/config/costmap_common_params.yaml" command="load" ns="global_costmap" />
+    <rosparam file="$(find my_move_base)/config/costmap_common_params.yaml" command="load" ns="local_costmap" />
+
+    <!-- Load the local costmap specific parameters -->
+    <rosparam file="$(find my_move_base)/config/local_costmap_params.yaml" command="load" />
+
+    <!-- Load the global costmap specific parameters -->
+    <rosparam file="$(find my_move_base)/config/global_costmap_params.yaml" command="load" />
+
+    <!-- Load the base_local_planner parameters -->
+    <rosparam file="$(find my_move_base)/config/base_local_planner_params.yaml" command="load" />
+  </node>
+
+  <!-- Only in TEST -->
+  <!-- <node pkg="tf" type="static_transform_publisher" name="base_link_to_t265_pose_frame" output="screen" args="0 0 0 0 0 0 base_link base_link 100" /> -->
+
+  <node pkg="tf" type="static_transform_publisher" name="world2map" args="0 0 0 0 0 0 world map 100" />
+  <node pkg="tf" type="static_transform_publisher" name="map2base_link" args="0 0 0 0 0 0 map base_link 100" />
+  <node pkg="tf" type="static_transform_publisher" name="base_link2odom" args="0 0 0 0 0 0 base_link odom 100" />
+</launch>

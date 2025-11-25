@@ -1,0 +1,29 @@
+# This file contains parameters for the local costmap, which is used for local path planning and obstacle avoidance.
+
+local_costmap:
+  # The global frame for the costmap. For the local costmap, this is often the odometry frame.
+  global_frame: odom
+  # The base frame of the robot.
+  robot_base_frame: base_link
+  # The frequency at which the costmap is updated.
+  update_frequency: 10.0
+  # The frequency at which the costmap is published for visualization.
+  publish_frequency: 5.0
+  # Whether to use a static map. For the local costmap, this is false as it only considers a local window around the robot.
+  static_map: false
+  # Whether the costmap should roll with the robot. This is true for the local costmap.
+  rolling_window: true
+  # The width of the costmap in meters.
+  width: 6.0
+  # The height of the costmap in meters.
+  height: 6.0
+  # The resolution of the costmap in meters per cell.
+  resolution: 0.05
+
+  # A list of plugins (layers) to be used in the costmap.
+  plugins:
+    # The obstacle_layer is responsible for adding dynamic obstacle information from sensors.
+    # Its parameters are defined in costmap_common_params.yaml.
+    - {name: obstacle_layer, type: "costmap_2d::ObstacleLayer"}
+    # The inflation_layer is responsible for inflating obstacles.
+    - {name: inflation_layer,type: "costmap_2d::InflationLayer"}

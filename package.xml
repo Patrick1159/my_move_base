@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package>
+  <name>my_move_base</name>
+  <version>0.0.0</version>
+  <description>A demo package for ROS move_base navigation.</description>
+
+  <maintainer email="patrick@todo.todo">patrick</maintainer>
+  <license>TODO</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <build_depend>roscpp</build_depend>
+  <build_depend>rospy</build_depend>
+  <build_depend>sensor_msgs</build_depend>
+  <build_depend>move_base</build_depend>
+
+  <run_depend>roscpp</run_depend>
+  <run_depend>rospy</run_depend>
+  <run_depend>sensor_msgs</run_depend>
+  <run_depend>move_base</run_depend>
+  <run_depend>map_server</run_depend>
+
+</package>
