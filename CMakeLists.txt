@@ -3,9 +3,11 @@ project(my_move_base)
 
 find_package(catkin REQUIRED COMPONENTS
   roscpp
-  rospy
   sensor_msgs
-  move_base
+  nav_msgs
+  tf2
+  tf2_ros
+  pcl_ros
 )
 
 catkin_package(
@@ -15,6 +17,14 @@ catkin_package(
 #  DEPENDS system_lib
 )
 
+include_directories(
+  ${catkin_INCLUDE_DIRS}
+)
+
 install(DIRECTORY launch maps config scripts
   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
 )
+
+# pointcloud to occupancy
+add_executable(cloud_to_occupancy src/cloud_to_occupancy.cpp)
+target_link_libraries(cloud_to_occupancy ${catkin_LIBRARIES})

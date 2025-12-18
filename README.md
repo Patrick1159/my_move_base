@@ -157,3 +157,47 @@ You can use Rviz to visualize the navigation stack and interact with it.
     -   **RobotModel**: To display your robot's model (if you have one).
 
 3.  Use the **"2D Nav Goal"** tool in the Rviz toolbar to set a navigation goal for the robot. `move_base` will then plan a path and start moving the robot.
+
+## 5. Integrating gmapping
+You can save the static constructed map through `gmapping` package.
+
+### 5.1 Instacll packages
+```bash
+sudo apt-get install ros-noetic-gmapping
+sudo apt-get install ros-noetic-pointcloud-to-laserscan
+```
+
+### 5.2 Mapping
+`roslaunch my_move_base gmapping.launch`
+
+Control the robot manually to map.
+
+### 5.3 Save map
+```bash
+# after -f: path and file name
+rosrun map_server map_saver -f ~/catkin_ws/src/my_move_base/maps/corridor_map
+```
+
+### 5.4 Use map
+Replace `map_file` parameter in `map_server.launch`.
+
+## 6. Integrating OctoMap
+You can use `octomap_server` to build a 3D occupancy grid map from point cloud data.
+
+### 6.1 Install packages
+```bash
+sudo apt-get install ros-noetic-octomap-ros
+sudo apt-get install ros-noetic-octomap-server
+```
+
+### 6.2 Mapping
+```bash
+roslaunch my_move_base octo_map.launch
+```
+This will launch the octomap server and Rviz for visualization.
+
+### 6.3 Saving mapping
+```bash
+# after -f: path and file name
+rosrun map_server map_saver -f ~/catkin_ws/src/my_move_base/maps/corridor_map
+```
